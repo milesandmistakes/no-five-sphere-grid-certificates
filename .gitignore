@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.venv/
+independent_c_search/search
+independent_c_search/search_n17
+independent_c_search/*-reproduced.log

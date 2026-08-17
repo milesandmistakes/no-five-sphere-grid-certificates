@@ -1,0 +1,10 @@
+No-five-sphere-grid-certificates
+Copyright 2026 Greg Jackson
+
+This product includes compatibility logic based on the publicly released
+AlphaEvolve Problem 6.60 materials by Google DeepMind, licensed under the
+Apache License 2.0. The original problem and paper are cited in README.md and
+WRITEUP.md.
+
+Claude-driven OpenEvolve and OpenAI Codex were used as computational research
+tools. They are acknowledged in README.md and are not listed as authors.
