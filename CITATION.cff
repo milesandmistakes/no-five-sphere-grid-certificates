@@ -4,6 +4,7 @@ title: "Certificate-backed lower bounds for AlphaEvolve Problem 6.60"
 type: software
 version: 1.0.1
 date-released: 2026-08-17
+doi: 10.5281/zenodo.21985441
 authors:
   - given-names: Greg
     family-names: Jackson

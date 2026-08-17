@@ -1,5 +1,7 @@
 # Certificate-backed lower bounds for AlphaEvolve Problem 6.60
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21985440.svg)](https://doi.org/10.5281/zenodo.21985440)
+
 This repository contains explicit integer-grid point sets for the
 “no five points on a sphere or plane” problem. If `C(n)` is the largest
 size of a subset of `{1,...,n}^3` with no five points on a common sphere or

@@ -4,6 +4,9 @@ This metadata-only release triggers archival through the newly enabled Zenodo
 integration. The mathematical claims, certificate coordinates, search source,
 and verification code are unchanged from version 1.0.0.
 
+Zenodo version DOI: <https://doi.org/10.5281/zenodo.21985441>
+Zenodo all-versions DOI: <https://doi.org/10.5281/zenodo.21985440>
+
 # Version 1.0.0 — certificate-backed lower bounds
 
 Initial public release.
