@@ -1,3 +1,9 @@
+# Version 1.0.1 — DOI archival release
+
+This metadata-only release triggers archival through the newly enabled Zenodo
+integration. The mathematical claims, certificate coordinates, search source,
+and verification code are unchanged from version 1.0.0.
+
 # Version 1.0.0 — certificate-backed lower bounds
 
 Initial public release.
