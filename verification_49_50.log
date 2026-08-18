@@ -1,0 +1,21 @@
+# Independent verification log
+# Date: 2026-08-18
+# Command: python3 verify_independent.py RECORD_49_points_n19.json
+
+RECORD_49_points_n19.json: 49 distinct points in [19]^3
+  cofactor exact-int64: PASS; tested=1906884; zeros=0; min_abs_det=2; max_abs_det=1808096
+  Bareiss exact-integer: PASS; tested=1906884; bad=[]
+  published float reference: PASS; tested=1906884; bad=None
+  VERDICT: VERIFIED
+
+OVERALL: VERIFIED
+
+# Command: python3 verify_independent.py RECORD_50_points_n20.json
+
+RECORD_50_points_n20.json: 50 distinct points in [20]^3
+  cofactor exact-int64: PASS; tested=2118760; zeros=0; min_abs_det=2; max_abs_det=1937690
+  Bareiss exact-integer: PASS; tested=2118760; bad=[]
+  published float reference: PASS; tested=2118760; bad=None
+  VERDICT: VERIFIED
+
+OVERALL: VERIFIED

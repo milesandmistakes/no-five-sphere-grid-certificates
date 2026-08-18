@@ -9,7 +9,10 @@ certificates establish:
 - `C(14) >= 38`;
 - `C(15) >= 40`;
 - `C(16) >= 41`;
-- `C(17) >= 44`.
+- `C(17) >= 44`;
+- `C(18) >= 45`;
+- `C(19) >= 49`;
+- `C(20) >= 50`.
 
 Translation identifies the certificates in `{0,...,n-1}^3` with the problem's
 `{1,...,n}^3` convention.
@@ -31,6 +34,11 @@ zero coefficient gives a plane equation.
 | `RECORD_41_points_n16.json` | 749,398 | 0 | 2 | 447,906 |
 | `RECORD_42_points_n17.json` | 850,668 | 0 | 2 | 447,906 |
 | `RECORD_44_points_n17.json` | 1,086,008 | 0 | 2 | 776,880 |
+| `RECORD_43_points_n18.json` | 962,598 | 0 | 2 | 588,618 |
+| `RECORD_45_points_n18.json` | 1,221,759 | 0 | 2 | 894,528 |
+| `RECORD_46_points_n19.json` | 1,370,754 | 0 | 2 | 1,049,324 |
+| `RECORD_49_points_n19.json` | 1,906,884 | 0 | 2 | 1,808,096 |
+| `RECORD_50_points_n20.json` | 2,118,760 | 0 | 2 | 1,937,690 |
 
 The standalone verifier checks grid bounds, exact point count from the
 filename, distinctness, and every five-subset. The practical battery contains
@@ -80,8 +88,27 @@ The 44-point set consists of 22 antipodal pairs about `(8,8,8)` under
     p -> (16,16,16) - p.
 
 The center is unused, and the C search enforced a distinct squared central
-radius for every pair. By monotonicity, this certificate also establishes
-`C(n) >= 44` for every `n >= 17`, including `C(18) >= 44`.
+radius for every pair. It remains the published n=17 stepping stone; the
+stronger bounds are included below.
+
+### `C(18) >= 45`
+
+The 45-point set is fully asymmetric under central reflection, with zero
+mirror-paired points. It is the strongest frozen n=18 certificate in this
+bundle.
+
+### `C(19) >= 49`
+
+The 49-point set is fully asymmetric under central reflection, with zero
+mirror-paired points. It spans the full 19-grid on all three coordinate axes.
+
+### `C(20) >= 50`
+
+The 50-point set is fully asymmetric under central reflection, with zero
+mirror-paired points. It spans the full 20-grid on all three coordinate axes.
+
+By monotonicity, the certificates establish `C(n) >= 45` for every `n >= 18`,
+`C(n) >= 49` for every `n >= 19`, and `C(n) >= 50` for every `n >= 20`.
 
 ## Prior public bounds and novelty status
 
@@ -89,20 +116,19 @@ The AlphaEvolve paper and repository published values through
 `C(12) >= 33`. Demonstrandum Research subsequently published a certificate
 for `C(13) >= 36`.
 
-Numaro's 2026-07-03 web report states lower bounds 34, 35, 39, and 40 for
-`n=14,15,16,17`, respectively. It describes integer-coordinate witnesses and
-exact determinant checks, although the report page inspected during this
-review did not expose downloadable coordinates or a checker. The four
-certificates here exceed those reported values as well as the monotone public
-floors.
+Numaro's 2026-07-03 web report states lower bounds 34, 35, 39, 40, 40, 43, and
+45 for `n=14,15,16,17,18,19,20`, respectively. It describes integer-coordinate
+witnesses and exact determinant checks, although the report page inspected
+during this review did not expose downloadable coordinates or a checker. The
+seven primary certificates here exceed those reported values and the monotone
+public floors.
 
-A same-day search on 2026-08-17 found no stronger public claim or inspectable
-certificate. The official DeepMind issue list showed the Demonstrandum
-`C(13) >= 36` issue and no issue for a stronger `n>=14` construction.
-Accordingly, at the initial release these are best described as
-**apparently new, certificate-backed lower bounds**, not as proved priority or
-as optimal values. The freshness search was repeated immediately before the
-release package was frozen.
+A same-day search on 2026-08-18 found no stronger public claim or inspectable
+certificate for the new n=18 through n=20 results. The official DeepMind issue
+and broader GitHub, Zenodo, and general searches were included. Accordingly,
+the new results are described as **apparently new, certificate-backed lower
+bounds**, not as guaranteed-priority or optimal values. The certificates prove
+the stated lower bounds, independent of novelty.
 
 Sources:
 
@@ -111,6 +137,7 @@ Sources:
 - https://github.com/demonstrandum-research/artifacts
 - https://numaro.tech/research/no-5-on-sphere-2026/
 - https://arxiv.org/abs/2511.02864
+- https://github.com/milesandmistakes/no-five-sphere-grid-certificates
 
 ## Method and attribution
 
@@ -137,6 +164,14 @@ Seed 1 found 43 points after 11 seconds. Seed 2 found the reported 44-point set,
 `search_n17.c` source and rerunning seed 2 reproduced the same 44-point set;
 the console output is preserved in `independent_c_search/run_n17_seed2.log`.
 
+On 2026-08-18, an audit of Claude's auxiliary searches recovered a 49-point
+n=19 certificate and a 50-point n=20 certificate from temporary files under
+`/tmp/s5`. Because the auxiliary source files had been edited while older
+imports remained loaded in running processes, the final source snapshot is not
+claimed as a reproducible generator. The coordinate certificates themselves
+were frozen and independently exhaustively verified. Exact temporary-source
+hashes and this limitation are recorded in `auxiliary_search/RECOVERY.md`.
+
 Author: Greg Jackson. Computational pipeline: Claude-driven OpenEvolve plus
 independent exact verification and a separate C local-search implementation.
 
@@ -145,6 +180,63 @@ independent exact verification and a separate C local-search implementation.
 These certificates prove lower bounds only. They do not prove maximality,
 uniqueness, or priority over unpublished work. Search convergence on the same
 n=15 set is useful provenance and structural evidence, not a proof of local or
-global optimality. At initial release, `C(17) >= 44` is described as an
-**apparently new, certificate-backed lower bound**, not as an established world
-record.
+global optimality. Based on the same-day public search, the new n=18 through
+n=20 results are described as **apparently new, certificate-backed lower
+bounds**, not as established world records.
+
+---
+
+# Addendum 4 (2026-08-17): C(18) ≥ 43
+
+`RECORD_43_points_n18.json`: 43 points in {0,…,17}³, no 5 co-spherical or
+co-planar. All C(43,5) = 962,598 determinants are nonzero under the exhaustive
+exact-int64 cofactor checker. It is fully asymmetric, with zero mirror-paired
+points. Found at iteration 1 (2026-08-17 22:16), it is retained as a historical
+stepping stone.
+
+---
+
+# Addendum 5 (2026-08-18): C(18) ≥ 45
+
+`RECORD_45_points_n18.json`: 45 points in {0,…,17}³, no 5 co-spherical or
+co-planar. All C(45,5) = 1,221,759 determinants are nonzero under the exhaustive
+exact-int64 cofactor checker. It is fully asymmetric, with zero mirror-paired
+points. Found on 2026-08-18 in a 100-iteration run seeded with the 44-point
+n=17 certificate, it establishes the primary n=18 bound in this release.
+
+---
+
+# Addendum 6 (2026-08-18): C(19) ≥ 46
+
+`RECORD_46_points_n19.json`: 46 points in {0,…,18}³, no 5 co-spherical or
+co-planar. All C(46,5) = 1,370,754 determinants are nonzero under the exhaustive
+exact-int64 cofactor checker, with minimum absolute determinant 2. It is fully
+asymmetric and spans the full 19-grid on every axis. It is retained as a
+historical stepping stone and is superseded by the 49-point certificate.
+
+---
+
+# Addendum 7 (2026-08-18): C(19) ≥ 49
+
+`RECORD_49_points_n19.json`: 49 points in `{0,...,18}^3`, with no five on a
+common sphere or common plane. All `C(49,5) = 1,906,884` five-subsets
+passed exact int64 cofactor expansion, independent exact-integer Bareiss,
+and the published float-reference logic. It also passed a separate check
+modulo 1,000,000,007. The set has zero mirror-paired points under central
+reflection and spans every axis from 0 to 18. This certificate strictly
+supersedes the 46-point n=19 stepping stone. It was recovered from an auxiliary
+search file whose frozen source hash and provenance are recorded separately.
+
+---
+
+# Addendum 8 (2026-08-18): C(20) ≥ 50
+
+`RECORD_50_points_n20.json`: 50 points in `{0,...,19}^3`, with no five on a
+common sphere or common plane. All `C(50,5) = 2,118,760` five-subsets
+passed exact int64 cofactor expansion, independent exact-integer Bareiss,
+and the published float-reference logic. It also passed a separate check
+modulo 1,000,000,007. The set has zero mirror-paired points under central
+reflection and spans every axis from 0 to 19. This is the strongest preserved
+certificate in the current bundle. The auxiliary ladder reached 50 after
+passing through 47, 48, and 49 points. The same-day novelty search supporting
+the release wording is reported above.

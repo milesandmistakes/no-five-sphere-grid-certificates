@@ -1,3 +1,26 @@
+# Version 1.1.0 — verified bounds through C(20) >= 50
+
+This release adds three primary, exhaustive-verified lower bounds:
+
+- `C(18) >= 45`
+- `C(19) >= 49`
+- `C(20) >= 50`
+
+The 49- and 50-point certificates pass exact int64 cofactor and Python-integer
+Bareiss checks over all 1,906,884 and 2,118,760 five-point subsets,
+respectively, as well as the published floating-point reference logic.
+
+The release also includes the historical 43- and 46-point stepping stones,
+their discovery-time candidate dumps, and a recovery record for the stronger
+n=19 and n=20 artifacts. Some auxiliary generator source had drifted after
+those artifacts were written; the frozen coordinates and exhaustive checks are
+independent of that source drift.
+
+These are lower bounds only. They are described conservatively as
+apparently new, certificate-backed results; optimality and guaranteed priority
+are not claimed. Experimental theorem work is deliberately excluded from this
+release.
+
 # Version 1.0.1 — DOI archival release
 
 This metadata-only release triggers archival through the newly enabled Zenodo

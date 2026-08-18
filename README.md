@@ -16,9 +16,13 @@ is mathematically equivalent.
 | 15 | `C(15) >= 40` | `RECORD_40_points_n15.json` |
 | 16 | `C(16) >= 41` | `RECORD_41_points_n16.json` |
 | 17 | `C(17) >= 44` | `RECORD_44_points_n17.json` |
+| 18 | `C(18) >= 45` | `RECORD_45_points_n18.json` |
+| 19 | `C(19) >= 49` | `RECORD_49_points_n19.json` |
+| 20 | `C(20) >= 50` | `RECORD_50_points_n20.json` |
 
-The final row consists of 22 antipodal pairs about `(8,8,8)`. By
-monotonicity it also gives `C(n) >= 44` for every `n >= 17`.
+The n=17 certificate consists of 22 antipodal pairs about `(8,8,8)`. The
+strongest new certificates are asymmetric. By monotonicity, the table gives
+`C(n) >= 49` for every `n >= 19` and `C(n) >= 50` for every `n >= 20`.
 
 These are lower bounds only. This repository does not claim optimality,
 uniqueness, or guaranteed priority over unpublished work. The result is
@@ -33,13 +37,14 @@ Requirements: Python 3.10 or newer and NumPy. The recorded review used Python
     .venv/bin/pip install -r requirements.txt
     sha256sum -c SHA256SUMS
     .venv/bin/python verify_independent.py --fast
-    .venv/bin/python verify_independent.py RECORD_44_points_n17.json
+    .venv/bin/python verify_independent.py RECORD_49_points_n19.json RECORD_50_points_n20.json
 
-The complete practical verification output for the 44-point certificate is in
-`verification_44_n17.log`. It records:
+The complete practical verification outputs for the 44-, 49-, and 50-point
+certificates are in `verification_44_n17.log` and `verification_49_50.log`.
+For the two strongest certificates, they record:
 
-- 44 distinct points within `{0,...,16}^3`;
-- all 1,086,008 five-point subsets tested;
+- 49 distinct points in `{0,...,18}^3` and 50 in `{0,...,19}^3`;
+- all 1,906,884 and 2,118,760 five-point subsets tested, respectively;
 - zero forbidden determinants;
 - minimum absolute determinant 2;
 - exact int64 cofactor and Python-integer Bareiss checks passing;
@@ -82,6 +87,8 @@ construction structure, prior bounds, method, and scope.
 - `VERIFICATION.md` — independently reproduced checks.
 - `RECORD_*_points_n*.json` — frozen integer-coordinate certificates.
 - `verification_44_n17.log` — complete three-route verification output.
+- `verification_49_50.log` — complete three-route output for the two strongest certificates.
+- `auxiliary_search/RECOVERY.md` — recovery and hash provenance for n=19 and n=20.
 - `independent_c_search/` — reproducible exact C searches and logs.
 - `evaluation_time/` — candidate records persisted at discovery time.
 - `generating_program*.py` — archived OpenEvolve generators.
@@ -94,12 +101,15 @@ this README and `WRITEUP.md` are.
 
 Author and project owner: Greg Jackson.
 
-The n=14 through n=17 stepping-stone constructions were produced through
+The n=14 through n=18 stepping-stone constructions were produced through
 Claude-driven OpenEvolve searches. After the n=17 OpenEvolve run stopped at
 42 points, an OpenAI Codex continuation adapted and ran the independent exact
-C ruin-and-recreate search, finding the 44-point certificate. All mathematical
+C ruin-and-recreate search, finding the 44-point certificate. The n=19 and
+n=20 certificates were recovered from Claude-run auxiliary search artifacts
+during a Codex audit, frozen, and independently reverified. All mathematical
 claims rest on the published coordinates and reproducible checkers, not on
-trust in model output.
+trust in model output. No experimental theorem claim is included in this
+release.
 
 The problem is Problem 6.60 in Georgiev, Gómez-Serrano, Tao, and Wagner,
 “Mathematical exploration and discovery at scale,” arXiv:2511.02864.

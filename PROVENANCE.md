@@ -83,52 +83,104 @@ the claims no longer depend on mutable run outputs or `/tmp`.
   checks completed for all 1,086,008 five-subsets of the 44-point certificate,
   with zero violations.
 
+### `C(18) >= 45`
+
+- 2026-08-18 00:50 — the completed 100-iteration n=18 search, seeded with the
+  published 44-point n=17 certificate, preserved a valid 45-point set.
+- The certificate was checked over all 1,221,759 five-subsets and retained as
+  `RECORD_45_points_n18.json`.
+- It established the monotone consequence `C(n) >= 45` for every `n >= 18`
+  and superseded the earlier 43-point n=18 stepping stone.
+
+### `C(19) >= 49`
+
+- 2026-08-18 08:31 — the official n=19 OpenEvolve run launched and later
+  preserved a valid 46-point stepping stone.
+- An auxiliary search wrote `/tmp/s5/best.json` at 10:33:18. The file
+  contained 49 distinct points in `{0,...,18}^3`.
+- During an evening audit, the stronger temporary result was found, copied to
+  `RECORD_49_points_n19.json`, and detached from its mutable temporary path.
+- Exact cofactor, exact Bareiss, and published-reference checks passed all
+  1,906,884 five-subsets, in addition to a separate modular cofactor pass.
+- It supersedes the 46-point certificate and the stale 47-point contemporaneous
+  progress note for n=19.
+
+### `C(20) >= 50`
+
+- The auxiliary n=20 ladder wrote 47-, 48-, and 49-point stepping files at
+  14:35:30, 14:35:37, and 14:35:40, respectively, before a worker reported
+  a new 50-point set.
+- `/tmp/s5/best_50.json` was written at 14:41:51 and contains 50 distinct
+  points in `{0,...,19}^3`.
+- The official n=20 OpenEvolve evaluator preserved 47 points at 16:03, which
+  was already superseded by the auxiliary 50-point certificate.
+- During the evening audit, `best_50.json` was frozen as
+  `RECORD_50_points_n20.json` and independently rechecked.
+- Exact cofactor, exact Bareiss, and published-reference checks passed all
+  2,118,760 five-subsets, in addition to a separate modular cofactor pass.
+- The official n=20 run remained active and was not edited or stopped by this
+  recovery.
+
+## Same-day novelty refresh
+
+- 2026-08-18 evening — the official issue and repository, GitHub code and
+  repository search, Zenodo and general search, Demonstrandum, and Numaro found
+  no public claim of `C(19) >= 49` or `C(20) >= 50`.
+- Numaro's public table still listed `C(19) >= 43` and `C(20) >= 45`, both of
+  which are improved by the frozen certificates here.
+- These results are therefore described as apparently new, certificate-backed
+  lower bounds, without a claim of guaranteed priority or optimality.
+
 ## Artifact integrity
 
 `SHA256SUMS` covers every frozen certificate, evaluator dump, verifier,
 generator, independent-search source/log, and publication document in this
-bundle. It intentionally does not cover the stopped n=17 OpenEvolve run files
-outside this directory.
+bundle, including the recovered certificates and their recovery record. It
+intentionally does not cover mutable OpenEvolve run files outside this
+directory, including the active n=20 run.
 
-This standalone publication repository was created from the frozen claim
-bundle after all bounded search processes stopped. Git history and tagged
-releases provide version provenance in addition to the per-file hashes.
+Versions 1.0.0 and 1.0.1 published bounds through `C(17) >= 44` at
+`github.com/milesandmistakes/no-five-sphere-grid-certificates`.
+Version 1.1.0 publishes the frozen n=18 through n=20 update, including
+the recovered 49- and 50-point certificates, their complete check log, and
+their recovery provenance.
 
 ## Verification record
 
-See `VERIFICATION.md`. The primary certificates for n=14 through n=17 were
-checked with exact int64 cofactor expansion, exact Python-integer Bareiss
-elimination, and the published float reference logic. For the 44-point n=17
-certificate, all three routes tested all 1,086,008 five-subsets and found zero
-violations; the saved output is `verification_44_n17.log`. The independent C
-search also constructed the set using a different exact incremental
-determinant representation.
+See `VERIFICATION.md`. All ten preserved certificates passed exact int64
+cofactor expansion over every five-subset. The n=14 through n=16 primary
+certificates and the 44-, 49-, and 50-point certificates also passed the full
+practical battery of exact Bareiss and published float-reference logic. Saved
+output for the latter three appears in `verification_44_n17.log` and
+`verification_49_50.log`. The independent C search also constructed the
+44-point n=17 set using a different exact incremental determinant
+representation.
 
 The optional full SymPy pass remains deferred because it is CPU-heavy on
 this machine. The hardened verifier
 will now fail if a requested SymPy route is missing or finds a violation.
 
-## Release hardening
+## Release checklist
 
-Completed before the initial public release:
-
-- [x] Preserve the stopped n=17 checkpoint and archive its exact 42-point best
-      generator without modifying the run directory.
+- [x] Preserve the stopped n=17 checkpoint and archive its exact 42-point
+      best generator without modifying the run directory.
 - [x] Rebuild and reproduce the independent n=17 C search from frozen source.
 - [x] Save the complete exact-cofactor, exact-Bareiss, and float-reference
       verification output for `RECORD_44_points_n17.json`.
-- [x] Recheck every entry in `SHA256SUMS`.
-- [x] Repeat the same-day novelty search across the official DeepMind
-      repository, Demonstrandum, Numaro, GitHub, and the general web.
-- [x] Prepare a standalone repository with licensing, citation metadata,
-      reproducibility instructions, and AI-method disclosure.
-
-Optional follow-up:
-
-- Run and save the full SymPy route on a well-cooled machine.
-- Seek independent public review of the certificate and verifier.
-- Continue targeted searches for 45 or 46 points in a later release.
-- Submit the released repository to the AlphaEvolve problem maintainers.
-
-Use “apparently new, certificate-backed lower bounds” until independent public
-review; never claim that any listed `C(n)` is determined exactly.
+- [ ] Run `../../../.venv/bin/python verify_independent.py --sympy` on a
+      well-cooled machine and save the complete output.
+- [x] Run `sha256sum -c SHA256SUMS` after any intentional bundle update.
+- [x] Repeat the same-day novelty search: official DeepMind issues and pull
+      requests, Demonstrandum, Numaro, GitHub code search, and a general search.
+- [x] Freeze the recovered 49- and 50-point certificates with their temporary
+      source hashes without modifying Claude's active n=20 run.
+- [x] Save full exact-cofactor, exact-Bareiss, and float-reference output for
+      both recovered certificates.
+- [x] Publish version 1.0.0 and a DeepMind issue covering bounds through
+      `C(17) >= 44`.
+- [x] Commit and publish an updated release containing the n=18 through n=20
+      certificates, then update the existing DeepMind issue.
+- [ ] Consider a short note covering the seven primary bounds and the monotone
+      consequence `C(n) >= 50` for every `n >= 20`.
+- [ ] Use “apparently new, certificate-backed lower bounds” until independent
+      public review; never claim that any listed `C(n)` is determined exactly.

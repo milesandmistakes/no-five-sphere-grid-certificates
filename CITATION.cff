@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use these certificates or search code, please cite this release."
 title: "Certificate-backed lower bounds for AlphaEvolve Problem 6.60"
 type: software
-version: 1.0.1
-date-released: 2026-08-17
-doi: 10.5281/zenodo.21985441
+version: 1.1.0
+date-released: 2026-08-18
+doi: 10.5281/zenodo.21985440
 authors:
   - given-names: Greg
     family-names: Jackson
@@ -13,8 +13,9 @@ url: "https://github.com/milesandmistakes/no-five-sphere-grid-certificates"
 license: Apache-2.0
 abstract: >-
   Explicit and reproducibly verified integer-grid constructions establishing
-  C(14) >= 38, C(15) >= 40, C(16) >= 41, and C(17) >= 44 for the problem of
-  choosing points in [n]^3 with no five on a common sphere or plane.
+  C(14) >= 38, C(15) >= 40, C(16) >= 41, C(17) >= 44, C(18) >= 45,
+  C(19) >= 49, and C(20) >= 50 for the problem of choosing points in [n]^3
+  with no five on a common sphere or plane.
 keywords:
   - discrete geometry
   - combinatorics
