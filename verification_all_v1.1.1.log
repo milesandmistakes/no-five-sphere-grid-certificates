@@ -1,0 +1,62 @@
+
+RECORD_38_points_n14.json: 38 distinct points in [14]^3
+  cofactor exact-int64: PASS; tested=501942; zeros=0; min_abs_det=2; max_abs_det=162960
+  Bareiss exact-integer: PASS; tested=501942; bad=[]
+  published float reference: PASS; tested=501942; bad=None
+  VERDICT: VERIFIED
+
+RECORD_40_points_n15.json: 40 distinct points in [15]^3
+  cofactor exact-int64: PASS; tested=658008; zeros=0; min_abs_det=2; max_abs_det=404016
+  Bareiss exact-integer: PASS; tested=658008; bad=[]
+  published float reference: PASS; tested=658008; bad=None
+  VERDICT: VERIFIED
+
+RECORD_41_points_n16.json: 41 distinct points in [16]^3
+  cofactor exact-int64: PASS; tested=749398; zeros=0; min_abs_det=2; max_abs_det=447906
+  Bareiss exact-integer: PASS; tested=749398; bad=[]
+  published float reference: PASS; tested=749398; bad=None
+  VERDICT: VERIFIED
+
+RECORD_42_points_n17.json: 42 distinct points in [17]^3
+  cofactor exact-int64: PASS; tested=850668; zeros=0; min_abs_det=2; max_abs_det=447906
+  Bareiss exact-integer: PASS; tested=850668; bad=[]
+  published float reference: PASS; tested=850668; bad=None
+  VERDICT: VERIFIED
+
+RECORD_43_points_n18.json: 43 distinct points in [18]^3
+  cofactor exact-int64: PASS; tested=962598; zeros=0; min_abs_det=2; max_abs_det=588618
+  Bareiss exact-integer: PASS; tested=962598; bad=[]
+  published float reference: PASS; tested=962598; bad=None
+  VERDICT: VERIFIED
+
+RECORD_44_points_n17.json: 44 distinct points in [17]^3
+  cofactor exact-int64: PASS; tested=1086008; zeros=0; min_abs_det=2; max_abs_det=776880
+  Bareiss exact-integer: PASS; tested=1086008; bad=[]
+  published float reference: PASS; tested=1086008; bad=None
+  VERDICT: VERIFIED
+
+RECORD_45_points_n18.json: 45 distinct points in [18]^3
+  cofactor exact-int64: PASS; tested=1221759; zeros=0; min_abs_det=2; max_abs_det=894528
+  Bareiss exact-integer: PASS; tested=1221759; bad=[]
+  published float reference: PASS; tested=1221759; bad=None
+  VERDICT: VERIFIED
+
+RECORD_46_points_n19.json: 46 distinct points in [19]^3
+  cofactor exact-int64: PASS; tested=1370754; zeros=0; min_abs_det=2; max_abs_det=1049324
+  Bareiss exact-integer: PASS; tested=1370754; bad=[]
+  published float reference: PASS; tested=1370754; bad=None
+  VERDICT: VERIFIED
+
+RECORD_49_points_n19.json: 49 distinct points in [19]^3
+  cofactor exact-int64: PASS; tested=1906884; zeros=0; min_abs_det=2; max_abs_det=1808096
+  Bareiss exact-integer: PASS; tested=1906884; bad=[]
+  published float reference: PASS; tested=1906884; bad=None
+  VERDICT: VERIFIED
+
+RECORD_50_points_n20.json: 50 distinct points in [20]^3
+  cofactor exact-int64: PASS; tested=2118760; zeros=0; min_abs_det=2; max_abs_det=1937690
+  Bareiss exact-integer: PASS; tested=2118760; bad=[]
+  published float reference: PASS; tested=2118760; bad=None
+  VERDICT: VERIFIED
+
+OVERALL: VERIFIED

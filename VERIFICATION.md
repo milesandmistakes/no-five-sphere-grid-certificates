@@ -1,6 +1,6 @@
 # Independent verification record
 
-**Reviewed:** 2026-08-18
+**Reviewed:** 2026-08-18; prior-art and symmetry correction reviewed 2026-08-20
 **Reviewer:** Codex session requested by Greg Jackson
 
 ## Reproduced certificate checks
@@ -22,6 +22,28 @@ five-subset.
 | `RECORD_49_points_n19.json` | 1,906,884 | 0 | 2 | 1,808,096 |
 | `RECORD_50_points_n20.json` | 2,118,760 | 0 | 2 | 1,937,690 |
 
+## Independently rerun Demonstrandum prior certificates
+
+On 2026-08-20 four earlier files were fetched from Demonstrandum's
+commit-pinned public paths. The unmodified downloads were identified by
+SHA-256 before verifier-compatible temporary copies were named. They were not
+added to this repository. `PRIOR_ART.md` gives the exact paths, hashes,
+publication dates, and license/source attribution.
+
+All four passed the same complete practical battery used for the primary
+certificates in this repository:
+
+| Demonstrandum file | five-subsets | exact zero determinants | min abs(det) | max abs(det) |
+|---|---:|---:|---:|---:|
+| `cert_n14_m38.json` | 501,942 | 0 | 2 | 222,576 |
+| `cert_n15_m40.json` | 658,008 | 0 | 2 | 295,972 |
+| `cert_n16_m42.json` | 850,668 | 0 | 2 | 465,984 |
+| `cert_n17_m44.json` | 1,086,008 | 0 | 2 | 529,908 |
+
+For each file, exact-int64 cofactor expansion, exact Python-integer Bareiss
+elimination, and the published floating-point reference logic tested every
+five-subset and passed. No SymPy result is asserted for the prior-art rerun.
+
 The practical publication battery uses:
 
 1. vectorized exact int64 cofactor expansion;
@@ -29,17 +51,15 @@ The practical publication battery uses:
 3. the AlphaEvolve problem notebook's float determinant plus `numpy.isclose`
    reference logic.
 
-The n=14 through n=16 primary certificates passed all three routes during the
-initial review. The 44-point n=17 certificate also passed all three routes,
-each over all 1,086,008 five-subsets. The recovered 49-point n=19 and 50-point
-n=20 certificates passed all three routes over 1,906,884 and 2,118,760
-five-subsets respectively. Exact command output is saved in
-`verification_44_n17.log` and `verification_49_50.log`. A current
-bundle-wide exact-int64 rerun passed all ten listed certificates.
+On 2026-08-20 all ten listed certificates passed all three routes over every
+five-subset. Complete command output is saved in
+`verification_all_v1.1.1.log`. Earlier focused output for the 44-, 49-, and
+50-point certificates remains in `verification_44_n17.log` and
+`verification_49_50.log`.
 
 The 42-point n=17, 43-point n=18, and 46-point n=19 certificates are retained
-as discovery artifacts. Each passed the standalone exact-int64 route over all
-of its five-subsets. The primary certificates at n=17 through n=20 are now 44,
+as discovery artifacts. Their full three-route rerun passed as part of the
+bundle-wide review. The primary certificates at n=17 through n=20 are now 44,
 45, 49, and 50 points respectively. In particular, the 49-point certificate
 supersedes both the preserved 46-point set and the stale 47-point progress note.
 
@@ -71,11 +91,40 @@ result is asserted. The completed exact cofactor and Bareiss routes are
 sufficient to establish the finite lower-bound claims; SymPy remains optional
 publication redundancy.
 
+## Symmetry and full Euclidean automorphisms
+
+`analyze_symmetry.py` uses only the Python standard library. It validates
+certificate metadata and coordinates, enumerates all 48 cubic-grid
+isometries, counts distinct pointwise squared-distance signatures, and verifies
+affine span three.
+
+| certificate | cubic stabilizer | distinct signatures | full Euclidean automorphism group |
+|---|---:|---:|---|
+| `RECORD_38_points_n14.json` | 2 | 19 / 38 | nontrivial |
+| `RECORD_40_points_n15.json` | 2 | 20 / 40 | nontrivial |
+| `RECORD_41_points_n16.json` | 1 | 41 / 41 | trivial |
+| `RECORD_42_points_n17.json` | 2 | 21 / 42 | nontrivial |
+| `RECORD_44_points_n17.json` | 2 | 22 / 44 | nontrivial |
+| `RECORD_43_points_n18.json` | 1 | 43 / 43 | trivial |
+| `RECORD_45_points_n18.json` | 1 | 45 / 45 | trivial |
+| `RECORD_46_points_n19.json` | 1 | 46 / 46 | trivial |
+| `RECORD_49_points_n19.json` | 1 | 49 / 49 | trivial |
+| `RECORD_50_points_n20.json` | 1 | 50 / 50 | trivial |
+
+Pairwise-distinct signatures force every distance-preserving permutation of
+the finite set to fix every point. Because the listed sets affinely span three
+dimensions, the only ambient Euclidean isometry fixing all points is the
+identity. This supplies the full Euclidean conclusion for the six rows marked
+trivial; cubic stabilizer order one alone would be insufficient.
+
 ## Integrity
 
 The current manifest can be checked with:
 
     sha256sum -c SHA256SUMS
+
+The manifest includes the bundle-wide v1.1.1 verification log, the symmetry
+and comparison checkers, and the prior-art correction record.
 
 ## Scope of the verdict
 

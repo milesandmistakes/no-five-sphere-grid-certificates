@@ -4,9 +4,37 @@ All times below are Europe/Paris. Evaluation-time candidate dumps and the
 completed independent C-search evidence are preserved inside this directory so
 the claims no longer depend on mutable run outputs or `/tmp`.
 
+## Subsequent prior-art correction (2026-08-20)
+
+An independent reviewer identified four earlier Demonstrandum certificates
+that the original novelty searches had missed because they were nested under
+`problems/p1-records/no-5-on-a-sphere-grid/mining/construct-search/`, outside
+the bundle's main `certificates/` directory and top-level `RESULTS.md`.
+Demonstrandum's initial public GitHub commit and Zenodo version of 2026-06-13
+already contained valid 38-, 40-, 42-, and 44-point sets for n=14, n=15, n=16,
+and n=17.
+
+On 2026-08-20 this repository's verifier independently checked all four prior
+files with exact-int64 cofactor expansion, exact Python-integer Bareiss
+elimination, and the published floating-point reference logic. All passed
+every five-subset with zero forbidden determinants and minimum absolute
+determinant 2. Exact sources, hashes, totals, and set comparisons are recorded
+in `PRIOR_ART.md`.
+
+Accordingly:
+
+- this repository's n=14, n=15, and n=17 sets are valid, independently found,
+  non-isometric constructions of earlier numerical bounds;
+- its asymmetric n=16 41-point set is valid but below Demonstrandum's earlier
+  42-point bound;
+- only the n=18 through n=20 numerical improvements retain the
+  “apparently new” wording, still without guaranteed priority or optimality;
+- no coordinate certificate or finite validity claim in this repository was
+  invalidated.
+
 ## Timeline
 
-### Prior-art correction
+### Initial C(13) correction and incomplete novelty sweep
 
 - 2026-08-14 23:06 — n=13 OpenEvolve attack launched from the published
   AlphaEvolve `C(12) >= 33` construction.
@@ -16,9 +44,11 @@ the claims no longer depend on mutable run outputs or `/tmp`.
   the object remains a valid calibration artifact.
 - 2026-08-15 21:45 — expanded novelty sweep across the official repository and
   issues/forks, GitHub, Zenodo, Hugging Face, OSF, OEIS, Semantic Scholar,
-  Hacker News, and MathOverflow. No certificate-backed bound above the
-  monotone 36 floor was found for n >= 14. Numaro's previously reported values
-  were recorded rather than ignored.
+  Hacker News, and MathOverflow. The contemporaneous conclusion was that no
+  certificate-backed bound above the monotone 36 floor had been found for
+  n >= 14. That conclusion was incomplete: the sweep cited Demonstrandum but
+  failed to inspect its nested mining certificates for n=14 through n=17.
+  Numaro's separately reported values were recorded.
 
 ### `C(14) >= 38`
 
@@ -56,6 +86,9 @@ the claims no longer depend on mutable run outputs or `/tmp`.
   snapshot and checkpoint. The supervisor detected the record candidate and
   stopped rather than restarting the run.
 - The completed generator is archived as `generating_program_n16.py`.
+- Subsequent status correction: this remains a valid asymmetric construction
+  with trivial full Euclidean automorphism group, but Demonstrandum's public
+  42-point certificate predates it.
 
 ### `C(17) >= 44`, via a 42-point OpenEvolve stepping stone
 
@@ -82,6 +115,9 @@ the claims no longer depend on mutable run outputs or `/tmp`.
 - 2026-08-17 18:14 — exact cofactor, exact Bareiss, and published-reference
   checks completed for all 1,086,008 five-subsets of the 44-point certificate,
   with zero violations.
+- Subsequent status correction: the frozen set is non-isometric to
+  Demonstrandum's earlier 44-point certificate, so it is an independent
+  construction rather than a new numerical lower bound.
 
 ### `C(18) >= 45`
 
@@ -121,15 +157,26 @@ the claims no longer depend on mutable run outputs or `/tmp`.
 - The official n=20 run remained active and was not edited or stopped by this
   recovery.
 
-## Same-day novelty refresh
+## Novelty review for n=18 through n=20
 
 - 2026-08-18 evening — the official issue and repository, GitHub code and
   repository search, Zenodo and general search, Demonstrandum, and Numaro found
-  no public claim of `C(19) >= 49` or `C(20) >= 50`.
+  no public claim of `C(18) >= 45`, `C(19) >= 49`, or `C(20) >= 50`.
 - Numaro's public table still listed `C(19) >= 43` and `C(20) >= 45`, both of
   which are improved by the frozen certificates here.
-- These results are therefore described as apparently new, certificate-backed
-  lower bounds, without a claim of guaranteed priority or optimality.
+- These n=18 through n=20 results are therefore described as apparently new,
+  certificate-backed lower bounds, without a claim of guaranteed priority or
+  optimality. The 2026-08-20 correction confirmed that the missed Demonstrandum
+  files stop at n=17; it was not treated as a substitute for a universal
+  priority search.
+- 2026-08-20 expanded review — all 673 files in the frozen Demonstrandum
+  problem subtree were enumerated and every JSON object was structurally
+  scanned for coordinate lists. The largest point lists found for n=18,
+  n=19, and n=20 had 36, 40, and 42 points. All related DeepMind issue
+  comments and pull requests, all 12 forks visible that day, and current
+  GitHub, Zenodo, Numaro, arXiv, Hugging Face, OSF, OEIS, and general-web
+  results were also reviewed. No competing 45-, 49-, or 50-point claim was
+  found. `PRIOR_ART.md` records the detailed scope and its limitation.
 
 ## Artifact integrity
 
@@ -144,14 +191,17 @@ Versions 1.0.0 and 1.0.1 published bounds through `C(17) >= 44` at
 Version 1.1.0 publishes the frozen n=18 through n=20 update, including
 the recovered 49- and 50-point certificates, their complete check log, and
 their recovery provenance.
+Version 1.1.1 corrects the n=14 through n=17 prior-art attribution, documents
+the stronger public n=16 bound, and adds reproducible symmetry analysis. It
+does not alter any published coordinate certificate.
 
 ## Verification record
 
-See `VERIFICATION.md`. All ten preserved certificates passed exact int64
-cofactor expansion over every five-subset. The n=14 through n=16 primary
-certificates and the 44-, 49-, and 50-point certificates also passed the full
-practical battery of exact Bareiss and published float-reference logic. Saved
-output for the latter three appears in `verification_44_n17.log` and
+See `VERIFICATION.md`. On 2026-08-20 all ten preserved certificates passed the
+full practical battery over every five-subset: exact int64 cofactor expansion,
+exact Python-integer Bareiss elimination, and published float-reference logic.
+The complete bundle-wide output is saved in `verification_all_v1.1.1.log`;
+earlier focused output remains in `verification_44_n17.log` and
 `verification_49_50.log`. The independent C search also constructed the
 44-point n=17 set using a different exact incremental determinant
 representation.
@@ -159,6 +209,14 @@ representation.
 The optional full SymPy pass remains deferred because it is CPU-heavy on
 this machine. The hardened verifier
 will now fail if a requested SymPy route is missing or finds a violation.
+
+The 2026-08-20 symmetry audit independently enumerated all 48 cubic-grid
+isometries and all pointwise squared-distance signatures. Six preserved
+certificates have cubic stabilizer order one and pairwise-distinct signatures:
+the 41-point n=16, both retained n=18, both retained n=19, and the 50-point
+n=20 sets. With affine span three, the signature condition proves their full
+Euclidean automorphism groups are trivial. The reproducible checker is
+`analyze_symmetry.py`.
 
 ## Release checklist
 
@@ -180,7 +238,16 @@ will now fail if a requested SymPy route is missing or finds a violation.
       `C(17) >= 44`.
 - [x] Commit and publish an updated release containing the n=18 through n=20
       certificates, then update the existing DeepMind issue.
+- [x] Independently verify the missed Demonstrandum n=14 through n=17 files,
+      document exact hashes and sources, and correct the public attribution.
+- [x] Structurally scan the complete frozen Demonstrandum problem subtree and
+      broaden the prior-art review across related issues, pull requests, forks,
+      archives, research indexes, and the web.
+- [x] Save a fresh three-route, all-certificate verification log for version
+      1.1.1 and regenerate the release checksum manifest.
+- [x] Add a reproducible cubic-stabilizer and distance-signature checker.
 - [ ] Consider a short note covering the seven primary bounds and the monotone
       consequence `C(n) >= 50` for every `n >= 20`.
-- [ ] Use “apparently new, certificate-backed lower bounds” until independent
-      public review; never claim that any listed `C(n)` is determined exactly.
+- [ ] Use “apparently new, certificate-backed lower bounds” only for the n=18
+      through n=20 numerical improvements; never claim guaranteed priority or
+      that any listed `C(n)` is determined exactly.
