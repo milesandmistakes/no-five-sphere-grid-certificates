@@ -239,8 +239,9 @@ claimed as a reproducible generator. The coordinate certificates themselves
 were frozen and independently exhaustively verified. Exact temporary-source
 hashes and this limitation are recorded in `auxiliary_search/RECOVERY.md`.
 
-Author: Greg Jackson. Computational pipeline: Claude-driven OpenEvolve plus
-independent exact verification and a separate C local-search implementation.
+Repository identity: `milesandmistakes`. Computational pipeline: Claude-driven
+OpenEvolve plus independent exact verification and a separate C local-search
+implementation.
 
 ## Scope
 

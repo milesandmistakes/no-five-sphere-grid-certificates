@@ -1,7 +1,7 @@
 # Independent verification record
 
 **Reviewed:** 2026-08-18; prior-art and symmetry correction reviewed 2026-08-20
-**Reviewer:** Codex session requested by Greg Jackson
+**Reviewer:** Codex, at the request of repository owner `milesandmistakes`
 
 ## Reproduced certificate checks
 

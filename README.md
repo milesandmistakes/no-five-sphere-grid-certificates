@@ -105,6 +105,7 @@ construction structure, prior bounds, method, and scope.
 
 ## Repository map
 
+- `.mailmap` — maps Git author summaries to the public repository identity.
 - `WRITEUP.md` — mathematical claim and comparison with prior public bounds.
 - `PRIOR_ART.md` — the 2026-08-20 prior-art correction and independent comparison.
 - `PROVENANCE.md` — dated discovery and verification history.
@@ -126,7 +127,7 @@ this README and `WRITEUP.md` are.
 
 ## Attribution and AI-method disclosure
 
-Author and project owner: Greg Jackson.
+Repository owner: [milesandmistakes](https://github.com/milesandmistakes).
 
 The n=14 through n=18 stepping-stone constructions in this repository were
 produced through Claude-driven OpenEvolve searches. The n=14, n=15, and n=17
